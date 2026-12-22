@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head-seo') %>
+</head>
+<body class="bg-[#eef6fc] text-slate-800 antialiased">
+  <%- include('../partials/top-bar') %>
+  <%- include('../partials/navbar', { activeNav: '' }) %>
+
+  <main class="py-12 bg-[#eef6fc]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3">
+        <a href="/index.html" class="hover:text-navy">Home</a>
+        <span class="mx-1.5">/</span>
+        <span class="text-navy font-semibold"><%= pageTitle %></span>
+      </nav>
+      <h1 class="text-3xl font-extrabold text-navy tracking-tight mb-6"><%= pageTitle %></h1>
+
+      <% if (legalType === 'sitemap') { %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-white p-6 border border-sky-100 shadow-card">
+          <h2 class="text-lg font-bold text-navy mb-3">Main Clinic Pages</h2>
+          <ul class="space-y-2 text-sm text-teal-brand font-medium">
+            <li><a href="/index.html" class="hover:underline">Home — Vision Care Eye Specialist Clinic</a></li>
+            <li><a href="/about-doctor.html" class="hover:underline">About <%= clinic.doctor.name %> (<%= clinic.doctor.qualification %>)</a></li>
+            <li><a href="/patient-stories.html" class="hover:underline">Patient Stories &amp; Testimonials</a></li>
+            <li><a href="/blog/index.html" class="hover:underline">Eye Health Blog</a></li>
+            <li><a href="/contact.html" class="hover:underline">Contact &amp; Appointment Booking</a></li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-white p-6 border border-sky-100 shadow-card">
+          <h2 class="text-lg font-bold text-navy mb-3">Eye Treatments &amp; Services</h2>
+          <ul class="space-y-2 text-sm text-teal-brand font-medium">
+            <% services.forEach((srv) => { %>
+            <li><a href="/treatments/<%= srv.slug %>.html" class="hover:underline"><%= srv.title %> in <%= clinic.city %></a></li>
+            <% }) %>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-white p-6 border border-sky-100 shadow-card sm:col-span-2">
+          <h2 class="text-lg font-bold text-navy mb-3">Eye Health Blog Articles</h2>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-teal-brand font-medium">
+            <% blogPosts.forEach((post) => { %>
+            <li><a href="/blog/<%= post.slug %>.html" class="hover:underline"><%= post.title %></a></li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+      <% } else if (legalType === 'privacy') { %>
+      <div class="rounded-2xl bg-white p-6 sm:p-8 border border-sky-100 shadow-card space-y-5 text-sm text-slate-600 leading-relaxed">
+        <h2 class="text-lg font-bold text-navy">1. Patient Information &amp; Zero-Backend Architecture</h2>
+        <p>At <strong><%= clinic.clinicName %> — <%= clinic.clinicSubtitle %></strong>, your privacy is our priority. This website runs strictly as a static frontend site and does not store, sell, or log personal health information on third-party application servers.</p>
+        <h2 class="text-lg font-bold text-navy">2. Appointment Request Handling</h2>
+        <p>Details you enter into the appointment booking form (name, phone number, selected eye service, preferred date, and optional description) are formatted locally inside your browser to open an encrypted WhatsApp consultation request directly to our clinic front desk (<%= clinic.phoneDisplay %>) only when you choose to send it.</p>
+        <h2 class="text-lg font-bold text-navy">3. Contact for Privacy Inquiries</h2>
+        <p>For questions regarding medical records, clinical confidentiality, or appointment data, please contact us at <a href="mailto:<%= clinic.email %>" class="text-teal-brand font-semibold"><%= clinic.email %></a> or visit <%= clinic.address %>.</p>
+      </div>
+      <% } else { %>
+      <div class="rounded-2xl bg-white p-6 sm:p-8 border border-sky-100 shadow-card space-y-5 text-sm text-slate-600 leading-relaxed">
+        <h2 class="text-lg font-bold text-navy">1. Medical Disclaimer</h2>
+        <p>Educational content, treatment descriptions, FAQs, and eye health articles published on <%= clinic.clinicName %> are intended strictly for general patient awareness and do not replace an in-person clinical eye examination or diagnosis by <%= clinic.doctor.name %> or a qualified ophthalmologist.</p>
+        <h2 class="text-lg font-bold text-navy">2. Emergency Eye Care</h2>
+        <p>If you experience sudden vision loss, acute severe eye pain, chemical exposure, or eye trauma, please call <a href="tel:<%= clinic.phoneRaw %>" class="text-teal-brand font-semibold"><%= clinic.phoneDisplay %></a> immediately or visit the nearest emergency medical center.</p>
+        <h2 class="text-lg font-bold text-navy">3. Appointment Scheduling</h2>
+        <p>Appointment slots submitted via our online booking form or WhatsApp are subject to confirmation by our clinic coordination team during working hours (<%= clinic.hours %>).</p>
+      </div>
+      <% } %>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <%- include('../partials/whatsapp-fab') %>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

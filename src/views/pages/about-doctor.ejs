@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head-seo') %>
+</head>
+<body class="bg-[#eef6fc] text-slate-800 antialiased">
+  <%- include('../partials/top-bar') %>
+  <%- include('../partials/navbar', { activeNav: 'about' }) %>
+
+  <main>
+    <section class="hero-backdrop py-12 border-b border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-600 mb-3">
+          <a href="/index.html" class="hover:text-navy">Home</a>
+          <span class="mx-1.5">/</span>
+          <span class="text-navy font-semibold">About Doctor</span>
+        </nav>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
+          <%= clinic.doctor.name %> — <%= clinic.doctor.title %>
+        </h1>
+        <p class="mt-2 text-base text-slate-600 max-w-3xl">
+          <%= clinic.doctor.qualification %> (<%= clinic.doctor.institute %>) &bull; MBBS (<%= clinic.doctor.mbbsInstitute %>)
+        </p>
+      </div>
+    </section>
+
+    <!-- Trust Stats Bar -->
+    <section class="bg-[#f5faff] border-b border-sky-100 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <% clinic.stats.forEach((stat) => { %>
+        <div class="rounded-xl bg-white border border-sky-100 p-4 text-center shadow-sm">
+          <span class="block text-2xl sm:text-3xl font-extrabold text-navy"><%= stat.value %></span>
+          <span class="block text-xs font-medium text-slate-600 mt-1"><%= stat.label %></span>
+        </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <!-- Doctor Profile & Qualifications -->
+    <section class="py-14 bg-[#eef6fc]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <img
+            src="/assets/images/about-exam.webp"
+            alt="<%= clinic.doctor.name %> performing comprehensive slit-lamp examination"
+            width="640"
+            height="480"
+            class="w-full rounded-2xl shadow-card object-cover"
+          />
+          <div class="rounded-2xl bg-white p-5 border border-sky-100 shadow-sm space-y-2 text-xs">
+            <p class="font-bold uppercase tracking-wider text-teal-brand">Medical Council Registrations</p>
+            <% clinic.doctor.registrations.forEach((reg) => { %>
+            <p class="font-semibold text-navy"><%= reg %></p>
+            <% }) %>
+            <p class="text-slate-600 pt-1">Languages: Hindi &amp; English</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-teal-brand">Clinical Excellence &amp; Surgical Precision</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">About <%= clinic.doctor.name %></h2>
+          <p class="text-slate-700 leading-relaxed"><%= clinic.doctor.bio %></p>
+          <% clinic.doctor.extendedBio.forEach((para) => { %>
+          <p class="text-slate-600 leading-relaxed"><%= para %></p>
+          <% }) %>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+            <% clinic.doctor.credentials.forEach((cred) => { %>
+            <div class="rounded-xl bg-white p-4 border border-sky-100 shadow-sm">
+              <p class="text-sm font-bold text-navy"><%= cred.degree %></p>
+              <p class="text-xs font-semibold text-teal-brand mt-0.5"><%= cred.institution %></p>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><%= cred.detail %></p>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Surgical Experience & Clinical Volume -->
+    <section class="py-14 bg-[#e6f2fb] border-y border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-9">
+          <span class="text-xs font-bold uppercase tracking-widest text-teal-brand">Proven Hands-On Mastery</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy">Surgical &amp; Procedural Experience</h2>
+          <p class="mt-2 text-sm text-slate-600">High-volume independent surgical experience across anterior segment, corneal transplant, trauma repair, and medical retina</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <% clinic.doctor.surgicalExperience.forEach((item) => { %>
+          <div class="rounded-xl bg-white p-5 border border-sky-100 shadow-card">
+            <span class="inline-block text-lg font-extrabold text-teal-brand"><%= item.count %></span>
+            <h3 class="mt-1.5 text-sm font-bold text-navy leading-snug"><%= item.procedure %></h3>
+          </div>
+          <% }) %>
+        </div>
+
+        <!-- Departmental Diagnostics & Lasers -->
+        <div class="mt-8 rounded-2xl bg-white p-6 border border-sky-100 shadow-card">
+          <h3 class="text-lg font-extrabold text-navy mb-3">Diagnostic, Laser &amp; Specialized Surgical Capabilities</h3>
+          <div class="flex flex-wrap gap-2">
+            <% clinic.doctor.proceduresAndDiagnostics.forEach((proc) => { %>
+            <span class="rounded-full bg-[#eef6fc] border border-sky-100 px-3.5 py-1.5 text-xs font-semibold text-navy"><%= proc %></span>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience Timeline & Professional Memberships -->
+    <section class="py-14 bg-[#eef6fc]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-7 border border-sky-100 shadow-card">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy mb-5">Clinical &amp; Hospital Experience</h2>
+          <div class="space-y-4">
+            <% clinic.doctor.workHistory.forEach((job) => { %>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-3 border-b border-slate-100 last:border-0 last:pb-0">
+              <div>
+                <h3 class="text-sm font-bold text-navy"><%= job.role %></h3>
+                <p class="text-xs text-slate-600"><%= job.place %></p>
+              </div>
+              <span class="inline-block self-start sm:self-auto rounded-full bg-teal-soft text-teal-brand text-[11px] font-bold px-3 py-1"><%= job.period %></span>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-card">
+            <h2 class="text-xl font-extrabold text-navy mb-3">Professional Memberships</h2>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <% clinic.doctor.memberships.forEach((mem) => { %>
+              <li class="flex items-start gap-2"><span class="text-teal-brand font-bold">&check;</span><span><%= mem %></span></li>
+              <% }) %>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-card">
+            <h2 class="text-xl font-extrabold text-navy mb-3">Research, Academic &amp; Outreach</h2>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <% clinic.doctor.academicHighlights.forEach((hl) => { %>
+              <li class="flex items-start gap-2"><span class="text-teal-brand font-bold">&bull;</span><span><%= hl %></span></li>
+              <% }) %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnostic Technology -->
+    <section id="technology" class="py-14 bg-[#e6f2fb] border-t border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 border border-sky-100 shadow-card flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-brand">Diagnostic Precision</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">State-of-the-Art Ophthalmic Technology</h2>
+            <p class="text-slate-600 leading-relaxed">
+              Every evaluation by <%= clinic.doctor.name %> is supported by modern diagnostic protocols—from Pentacam corneal tomography and Spectral-Domain OCT to Fundus Fluorescein Angiography and IOL Master optical biometry.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700 pt-1">
+              <li class="flex items-center gap-2"><span class="text-teal-brand font-bold">&check;</span> Pentacam 3D Corneal Mapping &amp; Keratoconus Screening</li>
+              <li class="flex items-center gap-2"><span class="text-teal-brand font-bold">&check;</span> Spectral-Domain OCT (SD-OCT) &amp; FFA Retinal Imaging</li>
+              <li class="flex items-center gap-2"><span class="text-teal-brand font-bold">&check;</span> IOL Master &amp; A-Scan Biometry for Cataract Precision</li>
+              <li class="flex items-center gap-2"><span class="text-teal-brand font-bold">&check;</span> YAG Capsulotomy, YAG PI &amp; Medical Retina Lasers</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-semibold text-slate-600">Computerized Refraction &amp; Digital Slit-Lamp Suite</span>
+            <a href="#about-book-name" class="inline-flex items-center gap-1.5 rounded-lg bg-navy hover:bg-navy-light text-white text-xs font-semibold px-4 py-2 transition-colors">
+              <span>Book Consultation</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 relative min-h-[300px] lg:min-h-0 rounded-2xl overflow-hidden shadow-card bg-white border border-sky-100">
+          <img
+            src="/assets/images/tech-equipment.webp"
+            alt="Ophthalmic diagnostic equipment and digital acuity setup at Dr. Jitendra Singh's Raja Park Jaipur clinic"
+            width="560"
+            height="747"
+            loading="lazy"
+            class="w-full h-80 lg:h-full lg:absolute lg:inset-0 object-cover object-center"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14 bg-[#eef6fc]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <%- include('../partials/booking-form', { formIdPrefix: 'about-book' }) %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <%- include('../partials/whatsapp-fab') %>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

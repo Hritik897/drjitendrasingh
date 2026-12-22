@@ -1,0 +1,123 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title><%= seo.title %></title>
+<meta name="description" content="<%= seo.description %>" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="<%= seo.canonical %>" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:locale" content="en_IN" />
+<meta property="og:type" content="<%= seo.ogType || 'website' %>" />
+<meta property="og:title" content="<%= seo.title %>" />
+<meta property="og:description" content="<%= seo.description %>" />
+<meta property="og:url" content="<%= seo.canonical %>" />
+<meta property="og:site_name" content="<%= clinic.clinicName %> — <%= clinic.clinicSubtitle %>" />
+<meta property="og:image" content="<%= clinic.siteUrl %><%= seo.ogImage || '/assets/images/hero-doctor.webp' %>" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="<%= seo.title %>" />
+<meta name="twitter:description" content="<%= seo.description %>" />
+<meta name="twitter:image" content="<%= clinic.siteUrl %><%= seo.ogImage || '/assets/images/hero-doctor.webp' %>" />
+
+<!-- Inline SVG Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230b3b60' d='M32 14C16 14 4 32 4 32s12 18 28 18 28-18 28-18S48 14 32 14z'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%232cb1bd'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%230b3b60'/%3E%3C/svg%3E" />
+
+<!-- Non-Blocking Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+
+<% if (seo.preloadHero) { %>
+<link rel="preload" as="image" href="/assets/images/hero-doctor.webp" imagesrcset="/assets/images/hero-doctor-480.webp 480w, /assets/images/hero-doctor.webp 640w" imagesizes="380px" fetchpriority="high" />
+<% } %>
+
+<% if (typeof inlineCss !== 'undefined' && inlineCss) { %>
+<style><%- inlineCss %></style>
+<% } else { %>
+<link rel="stylesheet" href="/assets/css/styles.css" />
+<% } %>
+
+<!-- MedicalClinic + Physician Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+<%- JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": ["MedicalClinic", "Ophthalmologist"],
+  "name": `${clinic.clinicName} — ${clinic.clinicSubtitle}`,
+  "url": clinic.siteUrl,
+  "image": `${clinic.siteUrl}/assets/images/hero-doctor.webp`,
+  "telephone": clinic.phoneRaw,
+  "email": clinic.email,
+  "priceRange": "$$",
+  "medicalSpecialty": "Ophthalmology",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": clinic.streetAddress,
+    "addressLocality": clinic.city,
+    "addressRegion": clinic.state,
+    "postalCode": clinic.postalCode,
+    "addressCountry": clinic.country
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": clinic.geo.latitude,
+    "longitude": clinic.geo.longitude
+  },
+  "openingHours": clinic.openingHoursSchema,
+  "hasMap": clinic.googleMapsUrl,
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": clinic.googleRating.ratingValue,
+    "reviewCount": clinic.googleRating.reviewCount,
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "sameAs": Object.values(clinic.socials),
+  "physician": {
+    "@type": "Physician",
+    "name": clinic.doctor.name,
+    "medicalSpecialty": "Ophthalmology",
+    "alumniOf": clinic.doctor.institute,
+    "knowsAbout": ["Cataract Surgery (Phaco & SICS)", "Keratoplasty (PK & DALK)", "Medical Retina & Anti-VEGF", "Collagen Cross-Linking (Keratoconus)", "Corneo-Scleral Trauma Repair", "Glaucoma & Dry Eye Care", "Pediatric Ophthalmology"]
+  }
+}, null, 2) %>
+</script>
+
+<% if (typeof pageFaqs !== 'undefined' && pageFaqs && pageFaqs.length) { %>
+<script type="application/ld+json">
+<%- JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": pageFaqs.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer
+    }
+  }))
+}, null, 2) %>
+</script>
+<% } %>
+
+<% if (typeof breadcrumbs !== 'undefined' && breadcrumbs && breadcrumbs.length) { %>
+<script type="application/ld+json">
+<%- JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbs.map((crumb, idx) => ({
+    "@type": "ListItem",
+    "position": idx + 1,
+    "name": crumb.name,
+    "item": `${clinic.siteUrl}${crumb.url}`
+  }))
+}, null, 2) %>
+</script>
+<% } %>
+
+<% if (typeof articleSchema !== 'undefined' && articleSchema) { %>
+<script type="application/ld+json">
+<%- JSON.stringify(articleSchema, null, 2) %>
+</script>
+<% } %>

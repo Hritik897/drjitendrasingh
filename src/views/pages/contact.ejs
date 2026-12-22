@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head-seo') %>
+</head>
+<body class="bg-[#eef6fc] text-slate-800 antialiased">
+  <%- include('../partials/top-bar') %>
+  <%- include('../partials/navbar', { activeNav: 'contact' }) %>
+
+  <main>
+    <section class="hero-backdrop py-12 border-b border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3">
+          <a href="/index.html" class="hover:text-navy">Home</a>
+          <span class="mx-1.5">/</span>
+          <span class="text-navy font-semibold">Contact Us</span>
+        </nav>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">Contact <%= clinic.clinicName %> — <%= clinic.city %></h1>
+        <p class="mt-2 text-base text-slate-600 max-w-2xl">
+          Book an eye check-up, request cataract or LASIK second opinions, or visit our specialist eye clinic in <%= clinic.locationShort %>.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-14 bg-[#eef6fc]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-2xl bg-white p-6 border border-sky-100 shadow-card space-y-4">
+            <h2 class="text-xl font-extrabold text-navy">Clinic Details</h2>
+            <p class="text-sm text-slate-700"><strong>Address:</strong> <%= clinic.address %></p>
+            <p class="text-sm text-slate-700"><strong>Phone:</strong> <a href="tel:<%= clinic.phoneRaw %>" class="text-teal-brand font-semibold"><%= clinic.phoneDisplay %></a> <span class="text-slate-600">/ <a href="tel:<%= clinic.alternatePhoneRaw %>" class="hover:text-navy"><%= clinic.alternatePhoneDisplay %></a></span></p>
+            <p class="text-sm text-slate-700"><strong>Email:</strong> <a href="mailto:<%= clinic.email %>" class="text-teal-brand font-semibold"><%= clinic.email %></a></p>
+            <p class="text-sm text-slate-700"><strong>Clinic Hours:</strong> <%= clinic.hours %></p>
+            <p class="pt-1">
+              <a href="<%= clinic.googleMapsUrl %>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-brand hover:text-navy underline">
+                <span>Rated <%= clinic.googleRating.ratingValue %>★ (<%= clinic.googleRating.reviewCount %> Google Reviews) — Open in Google Maps →</span>
+              </a>
+            </p>
+          </div>
+
+          <div id="clinic-map-container" class="relative h-64 rounded-2xl overflow-hidden border border-slate-200 shadow-card bg-slate-100">
+            <img src="/assets/images/jaipur-map.webp" alt="Dr. Jitendra Singh Eye Clinic map in Raja Park, Jaipur, Rajasthan" width="640" height="360" class="w-full h-full object-cover" />
+            <button id="load-interactive-map" type="button" class="absolute bottom-3 right-3 rounded-lg bg-white text-navy text-xs font-semibold px-3 py-1.5 shadow border border-slate-200">
+              Load Interactive Map
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="relative overflow-hidden h-full flex flex-col justify-between rounded-2xl bg-gradient-to-br from-[#dff0fb] via-[#eaf5fc] to-[#d7edfa] border border-sky-200/80 p-6 sm:p-8 text-slate-800 shadow-soft">
+            <svg class="pointer-events-none absolute -right-10 -top-6 w-56 h-40 text-teal-brand/15" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+              <path d="M12 60C36 24 66 10 100 10C134 10 164 24 188 60C164 96 134 110 100 110C66 110 36 96 12 60Z" stroke="currentColor" stroke-width="4"/>
+              <circle cx="100" cy="60" r="30" stroke="currentColor" stroke-width="4"/>
+              <circle cx="100" cy="60" r="14" fill="currentColor"/>
+            </svg>
+
+            <div class="relative z-10 flex-1 flex flex-col justify-between">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">Send Us a Message</h2>
+                <p class="text-sm text-slate-600 mt-1">Have a question about eye care, reports, or clinic timings? Write to us directly.</p>
+              </div>
+
+              <form data-contact-form data-whatsapp="<%= clinic.whatsappNumber %>" data-email="<%= clinic.email %>" class="mt-5 flex-1 flex flex-col justify-between gap-3.5" novalidate>
+                <div class="space-y-3 flex-1 flex flex-col">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="sr-only" for="contact-name">Your Name</label>
+                      <input
+                        id="contact-name"
+                        name="contactName"
+                        type="text"
+                        required
+                        placeholder="Your Name"
+                        class="w-full rounded-lg bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-brand"
+                      />
+                    </div>
+
+                    <div>
+                      <label class="sr-only" for="contact-phone">Phone Number</label>
+                      <input
+                        id="contact-phone"
+                        name="contactPhone"
+                        type="tel"
+                        required
+                        placeholder="Phone Number"
+                        class="w-full rounded-lg bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-brand"
+                      />
+                    </div>
+
+                    <div>
+                      <label class="sr-only" for="contact-email">Email Address</label>
+                      <input
+                        id="contact-email"
+                        name="contactEmail"
+                        type="email"
+                        placeholder="Email Address (Optional)"
+                        class="w-full rounded-lg bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-brand"
+                      />
+                    </div>
+
+                    <div>
+                      <label class="sr-only" for="contact-subject">Subject</label>
+                      <select
+                        id="contact-subject"
+                        name="subject"
+                        class="w-full rounded-lg bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-brand"
+                      >
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="Treatment & Surgery Query">Treatment &amp; Surgery Query</option>
+                        <option value="Clinic Timings & Directions">Clinic Timings &amp; Directions</option>
+                        <option value="Follow-Up / Report Query">Follow-Up / Report Query</option>
+                        <option value="Patient Feedback">Patient Feedback</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="flex-1 flex flex-col">
+                    <label class="sr-only" for="contact-message">Your Message</label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows="5"
+                      required
+                      placeholder="Write your message or question for Vision Care Eye Specialist Clinic..."
+                      class="w-full flex-1 min-h-[120px] rounded-lg bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-brand resize-y"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div>
+                  <button
+                    type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-navy hover:bg-navy-light text-white font-semibold text-sm py-3 px-5 transition-colors shadow-sm"
+                  >
+                    <span>Send Message</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+
+                  <div data-contact-status class="hidden" role="status" aria-live="polite"></div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Preparation & Directions -->
+    <section class="py-12 bg-[#e6f2fb] border-y border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-card space-y-3">
+          <h2 class="text-xl font-extrabold text-navy">Directions &amp; Clinic Accessibility</h2>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><strong class="text-navy">Landmarks:</strong> <%= clinic.visitInfo.landmarks %></li>
+            <li><strong class="text-navy">Parking &amp; Access:</strong> <%= clinic.visitInfo.parking %></li>
+            <li><strong class="text-navy">Languages:</strong> <%= clinic.visitInfo.languages %></li>
+            <li><strong class="text-navy">Urgent Eye Care:</strong> <%= clinic.visitInfo.emergency %></li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-card space-y-3">
+          <h2 class="text-xl font-extrabold text-navy">What to Bring for Your Appointment</h2>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-start gap-2"><span class="text-teal-brand font-bold">&check;</span> Your current eyeglasses or contact lens prescription details</li>
+            <li class="flex items-start gap-2"><span class="text-teal-brand font-bold">&check;</span> Any past eye reports, OCT scans, or surgical discharge summaries</li>
+            <li class="flex items-start gap-2"><span class="text-teal-brand font-bold">&check;</span> List of ongoing medications (diabetes, blood pressure, or eye drops)</li>
+            <li class="flex items-start gap-2"><span class="text-teal-brand font-bold">&check;</span> Sunglasses for comfortable exit if pupil dilation drops are used</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Areas Served & Comprehensive Care (Local SEO) -->
+    <section class="py-12 bg-[#e6f2fb] border-t border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-100 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-brand">Serving Families Across <%= clinic.city %> &amp; Rajasthan</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy">Convenient Eye Care Near You in <%= clinic.locationShort %></h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Patients visit <%= clinic.clinicName %> at Govind Marg, Raja Park from Adarsh Nagar, Jawahar Nagar, Malviya Nagar, C-Scheme, Tonk Road, Vaishali Nagar, and across Jaipur for trusted ophthalmology consultations, painless phaco cataract surgery, keratoplasty, medical retina, glaucoma monitoring, and pediatric vision checkups.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-wrap gap-2 lg:justify-end">
+            <% services.forEach((srv) => { %>
+            <a href="/treatments/<%= srv.slug %>.html" class="rounded-full bg-[#eef6fc] hover:bg-teal-soft border border-sky-100 px-3.5 py-1.5 text-xs font-semibold text-navy transition-colors">
+              <%= srv.shortTitle %>
+            </a>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Clinic FAQs -->
+    <section class="py-14 bg-[#eef6fc]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl font-extrabold text-navy text-center mb-2">Frequently Asked Questions</h2>
+        <p class="text-sm text-slate-600 text-center mb-6">Everything you need to know before visiting <%= clinic.clinicName %></p>
+        <div class="space-y-2.5" data-faq-group>
+          <% faqs.forEach((faq, idx) => { %>
+          <div class="bg-white rounded-xl border border-sky-100 shadow-sm overflow-hidden">
+            <button
+              type="button"
+              data-faq-trigger
+              aria-expanded="<%= idx === 0 ? 'true' : 'false' %>"
+              aria-controls="contact-faq-<%= idx %>"
+              class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-semibold text-navy hover:bg-slate-50/70 transition-colors"
+            >
+              <span><%= faq.question %></span>
+              <span data-faq-icon class="text-lg font-bold text-slate-400 leading-none"><%= idx === 0 ? '−' : '+' %></span>
+            </button>
+            <div id="contact-faq-<%= idx %>" class="<%= idx === 0 ? '' : 'hidden' %> px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+              <%= faq.answer %>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <%- include('../partials/whatsapp-fab') %>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

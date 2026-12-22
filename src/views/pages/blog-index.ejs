@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head-seo') %>
+</head>
+<body class="bg-[#eef6fc] text-slate-800 antialiased">
+  <%- include('../partials/top-bar') %>
+  <%- include('../partials/navbar', { activeNav: 'blog' }) %>
+
+  <main>
+    <section class="hero-backdrop py-12 border-b border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3">
+          <a href="/index.html" class="hover:text-navy">Home</a>
+          <span class="mx-1.5">/</span>
+          <span class="text-navy font-semibold">Eye Health Blog</span>
+        </nav>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">Eye Health Blog &amp; Patient Guides</h1>
+        <p class="mt-2 text-base text-slate-600 max-w-2xl">
+          Medically reviewed guides on digital eye strain, cataract recovery, LASIK safety, glaucoma prevention, and daily vision care by <%= clinic.doctor.name %>.
+        </p>
+
+        <!-- Category Filter Pills -->
+        <div class="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter articles by topic">
+          <button type="button" data-blog-filter="all" class="rounded-full bg-navy text-white px-4 py-1.5 text-xs font-semibold transition-colors">All Articles</button>
+          <% const categories = [...new Set(blogPosts.map((p) => p.category))]; %>
+          <% categories.forEach((cat) => { %>
+          <button type="button" data-blog-filter="<%= cat %>" class="rounded-full bg-white text-slate-700 border border-sky-100 hover:border-teal-brand px-4 py-1.5 text-xs font-semibold transition-colors"><%= cat %></button>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14 bg-[#eef6fc]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% blogPosts.forEach((post) => { %>
+        <article data-blog-card data-category="<%= post.category %>" class="group bg-white rounded-2xl overflow-hidden border border-sky-100 shadow-card hover:shadow-soft transition-all flex flex-col">
+          <a href="/blog/<%= post.slug %>.html" class="relative block aspect-[16/10] overflow-hidden bg-slate-100">
+            <img src="<%= post.image %>" alt="<%= post.imageAlt %>" width="480" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute bottom-3 left-3 rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-navy"><%= post.dateDisplay %></span>
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-brand"><%= post.category %> &bull; <%= post.readTime %></span>
+              <h2 class="mt-1.5 text-lg font-bold text-navy group-hover:text-teal-brand transition-colors leading-snug">
+                <a href="/blog/<%= post.slug %>.html"><%= post.title %></a>
+              </h2>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed"><%= post.excerpt %></p>
+            </div>
+            <a href="/blog/<%= post.slug %>.html" class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-brand hover:text-navy">
+              <span>Read Full Article</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="py-12 bg-[#e6f2fb] border-t border-sky-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <%- include('../partials/booking-form', { formIdPrefix: 'blogindex-book' }) %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <%- include('../partials/whatsapp-fab') %>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

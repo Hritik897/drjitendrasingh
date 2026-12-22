@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head-seo') %>
+</head>
+<body class="bg-[#eef6fc] text-slate-800 antialiased">
+  <%- include('../partials/top-bar') %>
+  <%- include('../partials/navbar', { activeNav: 'stories' }) %>
+
+  <main>
+    <section class="hero-backdrop py-12 border-b border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3">
+          <a href="/index.html" class="hover:text-navy">Home</a>
+          <span class="mx-1.5">/</span>
+          <span class="text-navy font-semibold">Patient Stories</span>
+        </nav>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">Patient Stories &amp; Reviews</h1>
+        <p class="mt-2 text-base text-slate-600 max-w-2xl">
+          Rated <strong><%= clinic.googleRating.ratingValue %> / 5</strong> across <strong><%= clinic.googleRating.reviewCount %> verified Google reviews</strong> for cataract, eye surgery, and vision consultations in <%= clinic.city %>.
+          <a href="<%= clinic.googleMapsUrl %>" target="_blank" rel="noopener noreferrer" class="font-semibold text-teal-brand hover:text-navy underline ml-1">View Google Profile →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-[#f5faff] border-b border-sky-100 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <% clinic.stats.forEach((stat) => { %>
+        <div class="rounded-xl bg-white border border-sky-100 p-4 text-center shadow-sm">
+          <span class="block text-2xl font-extrabold text-navy"><%= stat.value %></span>
+          <span class="block text-xs text-slate-600 mt-1"><%= stat.label %></span>
+        </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="py-14 bg-[#eef6fc]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% testimonials.forEach((item) => { %>
+        <article class="bg-white rounded-2xl p-6 border border-sky-100 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-0.5 text-amber-400" role="img" aria-label="<%= item.rating %> out of 5 stars">
+                <% for (let i = 0; i < item.rating; i++) { %>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <% } %>
+              </div>
+              <% if (item.treatmentSlug) { %>
+              <a href="/treatments/<%= item.treatmentSlug %>.html" class="text-[11px] font-semibold text-teal-brand bg-teal-soft px-2.5 py-0.5 rounded-full hover:underline">
+                <%= item.role %>
+              </a>
+              <% } %>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">&ldquo;<%= item.quote %>&rdquo;</p>
+          </div>
+          <div class="mt-5 flex items-center gap-3 pt-4 border-t border-slate-100">
+            <img src="<%= item.avatar %>" alt="<%= item.name %>" width="48" height="48" loading="lazy" class="w-12 h-12 rounded-full object-cover border-2 border-teal-soft shadow-sm" />
+            <div>
+              <p class="text-sm font-bold text-navy"><%= item.name %></p>
+              <p class="text-xs text-slate-500"><%= item.city || clinic.locationShort %></p>
+            </div>
+          </div>
+        </article>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="py-12 bg-[#e6f2fb] border-t border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-10">
+        <h2 class="text-2xl font-extrabold text-navy text-center mb-6">Why Families Trust Vision Care</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-sm">
+            <h3 class="text-base font-bold text-navy">Transparent Counseling</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">Clear explanation of diagnostic scans, non-surgical options, and intraocular lens choices with zero pressure.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-sm">
+            <h3 class="text-base font-bold text-navy">Ethical Surgical Standards</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">Strict sterilization protocols and safety-first eligibility checks before recommending LASIK or cataract procedures.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-sm">
+            <h3 class="text-base font-bold text-navy">Dedicated Post-Op Follow-Up</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">Direct WhatsApp and clinic support throughout recovery so every patient feels cared for at every step.</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <%- include('../partials/booking-form', { formIdPrefix: 'stories-book' }) %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <%- include('../partials/whatsapp-fab') %>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

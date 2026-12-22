@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head-seo') %>
+</head>
+<body class="bg-[#eef6fc] text-slate-800 antialiased">
+  <%- include('../partials/top-bar') %>
+  <%- include('../partials/navbar', { activeNav: 'blog' }) %>
+
+  <main>
+    <article class="py-12 bg-[#eef6fc]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-4">
+          <a href="/index.html" class="hover:text-navy">Home</a>
+          <span class="mx-1.5">/</span>
+          <a href="/blog/index.html" class="hover:text-navy">Eye Health Blog</a>
+          <span class="mx-1.5">/</span>
+          <span class="text-navy font-semibold"><%= post.title %></span>
+        </nav>
+
+        <span class="inline-block rounded-full bg-teal-soft text-teal-brand text-xs font-bold px-3 py-1">
+          <%= post.category %> &bull; <%= post.readTime %>
+        </span>
+        <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy tracking-tight leading-tight"><%= post.title %></h1>
+        <p class="mt-3 text-xs text-slate-600">
+          Medically reviewed by <a href="/about-doctor.html" class="font-semibold text-navy hover:text-teal-brand"><%= clinic.doctor.name %></a> (<%= clinic.doctor.qualification %>, <%= clinic.doctor.institute %>) &bull; Published <%= post.dateDisplay %>
+        </p>
+
+        <div class="mt-6 rounded-2xl overflow-hidden shadow-card">
+          <img src="<%= post.image %>" alt="<%= post.imageAlt %>" width="800" height="450" class="w-full max-h-[420px] object-cover" />
+        </div>
+
+        <div class="mt-8 rounded-2xl bg-white p-6 sm:p-8 border border-sky-100 shadow-card space-y-6">
+          <p class="text-base font-medium text-slate-700 leading-relaxed border-l-4 border-teal-brand pl-4">
+            <%= post.excerpt %>
+          </p>
+
+          <% post.sections.forEach((sec) => { %>
+          <section class="space-y-3">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy"><%= sec.heading %></h2>
+            <% sec.paragraphs.forEach((paragraph) => { %>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed"><%= paragraph %></p>
+            <% }) %>
+          </section>
+          <% }) %>
+
+          <% if (post.keyTakeaways && post.keyTakeaways.length) { %>
+          <div class="rounded-xl bg-[#eef6fc] p-5 border border-sky-100">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-navy mb-2.5">Key Clinical Takeaways</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <% post.keyTakeaways.forEach((tip) => { %>
+              <li class="flex items-start gap-2"><span class="text-teal-brand font-bold">&check;</span><span><%= tip %></span></li>
+              <% }) %>
+            </ul>
+          </div>
+          <% } %>
+
+          <% if (post.relatedTreatment) { %>
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-brand">Need Specialist Evaluation?</p>
+              <p class="text-sm font-semibold text-navy"><%= clinic.doctor.name %> &bull; <%= clinic.locationShort %></p>
+            </div>
+            <a href="/treatments/<%= post.relatedTreatment.slug %>.html" class="inline-flex items-center gap-2 rounded-lg bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-semibold px-4 py-2.5 transition-colors">
+              <span><%= post.relatedTreatment.label %></span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <% } %>
+        </div>
+
+        <!-- Related Articles -->
+        <div class="mt-10">
+          <h2 class="text-xl font-extrabold text-navy mb-4">More Eye Health Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <% blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2).forEach((rel) => { %>
+            <a href="/blog/<%= rel.slug %>.html" class="bg-white rounded-xl p-4 border border-sky-100 shadow-sm hover:shadow-card transition-shadow flex items-center gap-4">
+              <img src="<%= rel.image %>" alt="<%= rel.imageAlt %>" width="96" height="64" loading="lazy" class="w-24 h-16 rounded-lg object-cover shrink-0" />
+              <div>
+                <span class="text-[10px] font-bold uppercase text-teal-brand"><%= rel.category %></span>
+                <p class="text-sm font-bold text-navy leading-snug mt-0.5"><%= rel.title %></p>
+              </div>
+            </a>
+            <% }) %>
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <%- include('../partials/booking-form', { formIdPrefix: `blog-${post.slug}` }) %>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <%- include('../partials/whatsapp-fab') %>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

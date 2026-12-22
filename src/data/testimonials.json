@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Siddharth Lavaniya",
+    "role": "Verified Google Review",
+    "treatmentSlug": "cataract-care",
+    "city": "Jaipur",
+    "avatar": "/assets/images/patient-2.webp",
+    "rating": 5,
+    "quote": "Dr. Jitendra Singh is an excellent and experienced doctor. Very humble, supportive and professional. We are highly satisfied with the treatment and grateful for his care. Highly recommended!"
+  },
+  {
+    "name": "Meenakshi Choudhary",
+    "role": "Cataract Surgery Review",
+    "treatmentSlug": "cataract-care",
+    "city": "Jaipur",
+    "avatar": "/assets/images/patient-1.webp",
+    "rating": 5,
+    "quote": "Excellent eye doctor with great expertise in cataract surgery. Very polite, humble, and caring towards patients. Highly recommended for quality eye care."
+  },
+  {
+    "name": "Rahul Shrivastav",
+    "role": "Eye Consultation Review",
+    "treatmentSlug": "glaucoma-care",
+    "city": "Jaipur",
+    "avatar": "/assets/images/patient-2.webp",
+    "rating": 5,
+    "quote": "Very satisfied with the consultation. The doctor is professional, patient, and explains things clearly without unnecessary tests or medicines. Very nice experience it was."
+  },
+  {
+    "name": "Amrat Singh",
+    "role": "Ophthalmology Consultation",
+    "treatmentSlug": "retina-services",
+    "city": "Jaipur",
+    "avatar": "/assets/images/patient-2.webp",
+    "rating": 5,
+    "quote": "I had a very good experience with Dr Jitendra Singh. He is polite, patient and takes the time to explain things clearly. The eye examination was thorough, and his guidance was reassuring. Highly recommended for anyone looking for a good ophthalmologist in Jaipur!"
+  },
+  {
+    "name": "Rahil Khan",
+    "role": "Verified Google Review",
+    "treatmentSlug": "dry-eye-treatment",
+    "city": "Jaipur",
+    "avatar": "/assets/images/patient-2.webp",
+    "rating": 5,
+    "quote": "Dr. Jitendra Singh is a very professional and caring eye specialist. He listens patiently to patients, explains the problem clearly, and provides proper guidance and treatment. His behaviour is polite and reassuring."
+  },
+  {
+    "name": "King Kong",
+    "role": "Verified Google Review",
+    "treatmentSlug": "pediatric-eye-care",
+    "city": "Raja Park, Jaipur",
+    "avatar": "/assets/images/patient-3.webp",
+    "rating": 5,
+    "quote": "Had a very good experience at this eye clinic. The doctor is knowledgeable, patient, and explains everything clearly, making you feel comfortable throughout the consultation. The staff is also courteous and helpful."
+  }
+]

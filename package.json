@@ -1,0 +1,21 @@
+{
+  "name": "vision-care-clinic",
+  "version": "1.0.0",
+  "description": "Vision Care Eye Specialist Clinic - Static SEO-optimized website built with HTML, Tailwind CSS, and EJS",
+  "private": true,
+  "scripts": {
+    "dev": "node ./scripts/dev.js",
+    "start": "npm run dev",
+    "build:css": "npx tailwindcss -i ./src/styles/input.css -o ./dist/assets/css/styles.css --minify",
+    "build:html": "node ./scripts/build.js",
+    "build": "npm run build:css && npm run build:html",
+    "watch:css": "npx tailwindcss -i ./src/styles/input.css -o ./dist/assets/css/styles.css --watch",
+    "serve": "npx serve dist -l 4173"
+  },
+  "devDependencies": {
+    "ejs": "^3.1.10",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.17",
+    "terser": "^5.51.4"
+  }
+}
