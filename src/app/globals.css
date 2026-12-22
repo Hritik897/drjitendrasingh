@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+    background-color: #eef6fc;
+  }
+}
+
+.section-heading-lines {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.section-heading-lines::before,
+.section-heading-lines::after {
+  content: "";
+  height: 1px;
+  width: 64px;
+  background-color: #cbd5e1;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .section-heading-lines::before,
+  .section-heading-lines::after {
+    display: block;
+  }
+}
+
+.hero-backdrop {
+  background: linear-gradient(105deg, #e7f3fc 0%, #dceefa 50%, #cfe7f8 100%);
+}
