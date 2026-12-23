@@ -12,6 +12,7 @@ export type FaqItem = {
 export type ServiceItem = (typeof servicesData)[number];
 export type TestimonialItem = (typeof testimonialsData)[number];
 export type BlogPostItem = (typeof blogData)[number];
+export type CertificateItem = (typeof clinicData.doctor.certifications)[number];
 
 export const clinic = clinicData;
 export const services = servicesData;

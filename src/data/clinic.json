@@ -55,8 +55,8 @@
     ],
     "bio": "Dr. Jitendra Singh (M.S. Ophthalmology) is an experienced Ophthalmologist and Eye Specialist in Raja Park, Jaipur, bringing clinical expertise gained at SMS Hospital, Jaipur and DD Eye Institute, Kota. Dedicated to preserving and restoring vision, he combines 14,000+ cataract surgeries with ethical guidance and modern diagnostics.",
     "extendedBio": [
-      "Dr. Jitendra Singh completed his MBBS from Govt. Kilpauk Medical College, Chennai (Dr. M.G.R. Medical University, Tamil Nadu) and his M.S. in Ophthalmology from Sawai Man Singh (SMS) Medical College, Jaipur, where he also trained as Senior Resident for Keratoplasty & Retina Surgery.",
-      "He further completed his fellowship at DD Eye Institute, Kota, served as Consultant at Centre for Sight (Agra Centre), and serves as Specialist in Rajasthan Government Health Services—offering computerized eye checkups, phacoemulsification cataract surgery, glaucoma management, diabetic retinopathy screening, dry eye treatment, pediatric ophthalmology, and refractive correction in Raja Park, Jaipur."
+      "Dr. Jitendra Singh completed his MBBS from Govt. Kilpauk Medical College, Chennai (Dr. M.G.R. Medical University, Tamil Nadu) and his M.S. in Ophthalmology from Sawai Man Singh (SMS) Medical College, Jaipur, where he also trained as Senior Resident for Keratoplasty & Medical Retina.",
+      "He further completed his fellowship at DD Eye Institute, Kota, and served as Consultant at Centre for Sight (Agra Centre)—offering computerized eye checkups, phacoemulsification cataract surgery, glaucoma management, diabetic retinopathy screening, dry eye treatment, pediatric ophthalmology, and refractive correction in Raja Park, Jaipur."
     ],
     "credentials": [
       {
@@ -75,14 +75,14 @@
         "detail": "Graduated under The Tamil Nadu Dr. M.G.R. Medical University, Chennai."
       },
       {
-        "degree": "Specialist & Consultant Roles",
-        "institution": "Rajasthan Govt. Specialist (2022–Present) & Centre for Sight, Agra (2021–2022)",
+        "degree": "Consultant Role",
+        "institution": "Centre for Sight, Agra (2021–2022)",
         "detail": "Registered with Rajasthan Medical Council (37326 / PG 19309) & Tamil Nadu Medical Council (112949)."
       }
     ],
     "workHistory": [
-      { "role": "Specialist & Evening Clinic Consultant", "place": "Rajasthan Govt. & Raja Park Clinic, Jaipur", "period": "Aug 2022 – Present" },
-      { "role": "Trainee for Keratoplasty / Senior Resident (Retina Surgeon)", "place": "SMS Medical College, Jaipur", "period": "Post-Fellowship Surgical Training" },
+      { "role": "Clinic Consultant", "place": "Raja Park Clinic, Jaipur", "period": "Aug 2022 – Present" },
+      { "role": "Trainee for Keratoplasty / Senior Resident (Medical Retina)", "place": "SMS Medical College, Jaipur", "period": "Post-Fellowship Surgical Training" },
       { "role": "Consultant Ophthalmologist", "place": "Centre for Sight (Agra Centre)", "period": "Feb 2021 – Aug 2022" },
       { "role": "Clinical Fellow", "place": "DD Eye Institute, Kota", "period": "Aug 2019 – Feb 2021" },
       { "role": "Resident — M.S. Ophthalmology", "place": "Sawai Man Singh (SMS) Medical College, Jaipur", "period": "May 2016 – May 2019" }
@@ -120,6 +120,36 @@
       "National Presentation: Case presentation on feeding-associated canalicular trauma at OPAI National Conference 2018.",
       "Departmental Presentations: Toric IOL rotational stability with CTR, Femtosecond laser-assisted DALK (Big-Bubble) for keratoconus, Keratoconus, BPES, BRVO & Corneal Ulcer.",
       "Charity & Outreach: Active surgeon in DBCS NGO charity eye surgery camps and school eye-screening camps, plus ward teaching for UG students & ophthalmic technicians."
+    ],
+    "certifications": [
+      {
+        "id": "keratoplasty-sms",
+        "title": "Eye Banking & Keratoplasty Training",
+        "issuer": "R.I.O., SMS Medical College, Jaipur",
+        "date": "Sep – Nov 2023",
+        "image": "/assets/images/cert-keratoplasty-sms.webp"
+      },
+      {
+        "id": "centre-for-sight",
+        "title": "Associate Consultant Experience",
+        "issuer": "New Delhi Centre for Sight Ltd., Agra",
+        "date": "Feb 2021 – Aug 2022",
+        "image": "/assets/images/cert-centre-for-sight.webp"
+      },
+      {
+        "id": "jj-excimer-laser",
+        "title": "STAR S4 IR Excimer Laser Training",
+        "issuer": "Johnson & Johnson Vision",
+        "date": "July 2022",
+        "image": "/assets/images/cert-jj-excimer-laser.webp"
+      },
+      {
+        "id": "dd-eye-fellowship",
+        "title": "Anterior Segment & Phaco Fellowship",
+        "issuer": "D.D. Eye Institute & Hospital, Kota",
+        "date": "Aug 2019 – Feb 2021",
+        "image": "/assets/images/cert-dd-eye-fellowship.webp"
+      }
     ]
   },
   "socials": {

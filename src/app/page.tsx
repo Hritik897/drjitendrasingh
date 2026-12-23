@@ -4,6 +4,7 @@ import { clinic, services, testimonials, blogPosts, faqs } from "@/lib/data";
 import { BookingForm } from "@/components/BookingForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
+import { CertificateCarousel } from "@/components/CertificateCarousel";
 import { InteractiveMap } from "@/components/InteractiveMap";
 import { FaqJsonLd } from "@/components/JsonLd";
 
@@ -336,6 +337,21 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 3B. CERTIFICATIONS & CREDENTIALS */}
+      <section id="certifications" className="py-12 lg:py-14 bg-[#f5faff] border-y border-sky-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <h2 className="section-heading-lines text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">
+              Certifications &amp; Credentials
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-slate-600">
+              Verified fellowships, surgical training, and clinical experience — click any certificate to view full size
+            </p>
+          </div>
+          <CertificateCarousel items={clinic.doctor.certifications} />
+        </div>
+      </section>
+
       {/* 4. OUR EYE TREATMENTS & SERVICES */}
       <section id="treatments" className="py-14 lg:py-16 bg-[#e6f2fb]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -348,9 +364,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 sm:overflow-visible sm:pb-0">
             {services.map((srv) => (
-              <article key={srv.slug} className="group bg-white rounded-xl overflow-hidden border border-slate-100 shadow-card hover:shadow-soft transition-all flex flex-col">
+              <article key={srv.slug} className="snap-start shrink-0 w-[75%] sm:w-auto group bg-white rounded-xl overflow-hidden border border-slate-100 shadow-card hover:shadow-soft transition-all flex flex-col">
                 <Link href={`/treatments/${srv.slug}`} className="block aspect-[16/10] overflow-hidden bg-slate-100">
                   <img
                     src={srv.image}

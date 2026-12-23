@@ -71,7 +71,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       <ArticleJsonLd schema={articleSchema} />
 
       <article className="py-12 bg-[#eef6fc]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="text-xs text-slate-500 mb-4">
             <Link href="/" className="hover:text-navy">Home</Link>
             <span className="mx-1.5">/</span>

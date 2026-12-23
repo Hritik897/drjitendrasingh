@@ -3,9 +3,9 @@ import { clinic, services } from "@/lib/data";
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-white pt-14 pb-8">
+    <footer className="bg-navy text-white py-6 sm:pt-14 sm:pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/15">
           {/* Brand Column */}
           <div className="lg:col-span-3 space-y-4">
             <Link href="/" className="flex items-center gap-2.5">
@@ -97,7 +97,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal Row */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
+        <div className="sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
           <p>&copy; 2025 {clinic.clinicName}. All Rights Reserved.</p>
           <div className="flex items-center gap-3">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
