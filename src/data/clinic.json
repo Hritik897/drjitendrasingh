@@ -129,13 +129,7 @@
         "date": "Sep – Nov 2023",
         "image": "/assets/images/cert-keratoplasty-sms.webp"
       },
-      {
-        "id": "centre-for-sight",
-        "title": "Associate Consultant Experience",
-        "issuer": "New Delhi Centre for Sight Ltd., Agra",
-        "date": "Feb 2021 – Aug 2022",
-        "image": "/assets/images/cert-centre-for-sight.webp"
-      },
+     
       {
         "id": "jj-excimer-laser",
         "title": "STAR S4 IR Excimer Laser Training",
@@ -149,6 +143,13 @@
         "issuer": "D.D. Eye Institute & Hospital, Kota",
         "date": "Aug 2019 – Feb 2021",
         "image": "/assets/images/cert-dd-eye-fellowship.webp"
+      },
+       {
+        "id": "centre-for-sight",
+        "title": "Associate Consultant Experience",
+        "issuer": "New Delhi Centre for Sight Ltd., Agra",
+        "date": "Feb 2021 – Aug 2022",
+        "image": "/assets/images/cert-centre-for-sight.webp"
       }
     ]
   },
