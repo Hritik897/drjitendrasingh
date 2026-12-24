@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { clinic, services, testimonials, blogPosts, faqs } from "@/lib/data";
+import { clinic, services, testimonials, blogPosts, faqs, galleryItems } from "@/lib/data";
 import { BookingForm } from "@/components/BookingForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import { CertificateCarousel } from "@/components/CertificateCarousel";
+import { GalleryGrid } from "@/components/GalleryGrid";
 import { InteractiveMap } from "@/components/InteractiveMap";
 import { FaqJsonLd } from "@/components/JsonLd";
 
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const homeFaqs = faqs.slice(0, 4);
+  const homeGallery = galleryItems.filter((item) => item.featured).slice(0, 4);
 
   return (
     <main>
@@ -515,6 +517,32 @@ export default function HomePage() {
           </div>
 
           <TestimonialCarousel items={testimonials} />
+        </div>
+      </section>
+
+      {/* 6B. CLINIC & SURGICAL GALLERY */}
+      <section id="gallery" className="py-14 lg:py-16 bg-[#f5faff] border-y border-sky-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <h2 className="section-heading-lines text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">
+              Clinic &amp; Surgical Gallery
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-slate-600">
+              Inside our operating theatre, pediatric retina unit, and diagnostic care — click any photo to enlarge
+            </p>
+          </div>
+
+          <GalleryGrid items={homeGallery} columns={4} />
+
+          <div className="mt-8 text-center">
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 rounded-lg bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-semibold px-6 py-3 shadow-sm transition-colors"
+            >
+              <span>View Full Gallery ({galleryItems.length} Photos)</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 

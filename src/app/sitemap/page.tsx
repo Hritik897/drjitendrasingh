@@ -26,6 +26,7 @@ export default function HtmlSitemapPage() {
               <li><Link href="/" className="hover:underline">Home — Vision Care Eye Specialist Clinic</Link></li>
               <li><Link href="/about-doctor" className="hover:underline">About {clinic.doctor.name} ({clinic.doctor.qualification})</Link></li>
               <li><Link href="/patient-stories" className="hover:underline">Patient Stories &amp; Testimonials</Link></li>
+              <li><Link href="/gallery" className="hover:underline">Clinic &amp; Surgical Gallery</Link></li>
               <li><Link href="/blog" className="hover:underline">Eye Health Blog</Link></li>
               <li><Link href="/contact" className="hover:underline">Contact &amp; Appointment Booking</Link></li>
             </ul>

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "zeiss-opmi-lumera-surgery",
+    "title": "Precision Microsurgery on Zeiss OPMI Lumera",
+    "category": "Surgery & OT",
+    "caption": "Dr. Jitendra Singh performing high-precision ophthalmic microsurgery using the Carl Zeiss OPMI Lumera operating microscope.",
+    "image": "/assets/images/gallery/zeiss-opmi-lumera-surgery.webp",
+    "alt": "Dr. Jitendra Singh operating with Carl Zeiss OPMI Lumera microscope in the operating theatre",
+    "featured": true
+  },
+  {
+    "id": "slit-lamp-laser-exam",
+    "title": "Retinal Laser & Slit-Lamp Diagnostics",
+    "category": "Diagnostics & Retina",
+    "caption": "Detailed slit-lamp and green laser retinal examination for diabetic retinopathy, retinal tears, and macular care.",
+    "image": "/assets/images/gallery/slit-lamp-laser-exam.webp",
+    "alt": "Dr. Jitendra Singh performing green laser slit-lamp retinal examination",
+    "featured": true
+  },
+  {
+    "id": "pediatric-retcam-imaging",
+    "title": "Pediatric Retinal Imaging & ROP Screening",
+    "category": "Pediatric Care",
+    "caption": "Wide-field digital RetCam retinal screening for newborns and premature infants to detect Retinopathy of Prematurity (ROP) early.",
+    "image": "/assets/images/gallery/pediatric-retcam-imaging.webp",
+    "alt": "Dr. Jitendra Singh conducting pediatric RetCam retinal imaging in Cabin No. 1",
+    "featured": true
+  },
+  {
+    "id": "pediatric-microsurgery-team",
+    "title": "Pediatric Ophthalmic Surgery Team",
+    "category": "Pediatric Care",
+    "caption": "Coordinated pediatric eye surgery in a sterile, child-safe operating theatre with dedicated anesthesia and nursing support.",
+    "image": "/assets/images/gallery/pediatric-microsurgery-team.webp",
+    "alt": "Dr. Jitendra Singh and surgical team performing pediatric eye surgery under Zeiss microscope",
+    "featured": true
+  },
+  {
+    "id": "microsurgery-green-scrubs",
+    "title": "Carl Zeiss Microscope Cataract Procedure",
+    "category": "Surgery & OT",
+    "caption": "Micro-incision cataract and anterior segment surgery performed under coaxial Zeiss illumination.",
+    "image": "/assets/images/gallery/microsurgery-green-scrubs.webp",
+    "alt": "Dr. Jitendra Singh in green surgical scrubs operating through a Carl Zeiss microscope",
+    "featured": false
+  },
+  {
+    "id": "operating-theatre-microsurgery",
+    "title": "Sterile Operating Theatre Setup",
+    "category": "Surgery & OT",
+    "caption": "Modern ophthalmic operating theatre equipped for stitchless phacoemulsification and corneal procedures.",
+    "image": "/assets/images/gallery/operating-theatre-microsurgery.webp",
+    "alt": "Sterile ophthalmic operating theatre with Dr. Jitendra Singh performing surgery",
+    "featured": false
+  },
+  {
+    "id": "indirect-ophthalmoscopy-ot",
+    "title": "Indirect Ophthalmoscopy & Fundus Exam",
+    "category": "Diagnostics & Retina",
+    "caption": "Comprehensive 20D indirect ophthalmoscopy examination in the operating suite for peripheral retinal evaluation.",
+    "image": "/assets/images/gallery/indirect-ophthalmoscopy-ot.webp",
+    "alt": "Dr. Jitendra Singh performing indirect ophthalmoscopy with a 20D lens in the operating theatre",
+    "featured": false
+  },
+  {
+    "id": "pediatric-zeiss-lumera-procedure",
+    "title": "Pediatric Cataract & Retina Microsurgery",
+    "category": "Pediatric Care",
+    "caption": "Delicate pediatric ocular microsurgery with the Zeiss OPMI Lumera system and surgical assistance.",
+    "image": "/assets/images/gallery/pediatric-zeiss-lumera-procedure.webp",
+    "alt": "Dr. Jitendra Singh operating on a pediatric patient using Zeiss OPMI Lumera",
+    "featured": false
+  },
+  {
+    "id": "pediatric-microscope-calibration",
+    "title": "Surgical Microscope Calibration",
+    "category": "Pediatric Care",
+    "caption": "Fine-tuning optical focus and illumination before commencing delicate pediatric eye surgery.",
+    "image": "/assets/images/gallery/pediatric-microscope-calibration.webp",
+    "alt": "Dr. Jitendra Singh adjusting the Zeiss surgical microscope before pediatric eye surgery",
+    "featured": false
+  },
+  {
+    "id": "pediatric-retina-closeup",
+    "title": "Infant Indirect Ophthalmoscopy",
+    "category": "Pediatric Care",
+    "caption": "Gentle bedside retinal screening for infants in the FFA & Pediatric Retina unit.",
+    "image": "/assets/images/gallery/pediatric-retina-closeup.webp",
+    "alt": "Dr. Jitendra Singh performing indirect ophthalmoscopy on an infant in Cabin No. 1",
+    "featured": false
+  },
+  {
+    "id": "pediatric-eye-team-exam",
+    "title": "Collaborative Infant Eye Evaluation",
+    "category": "Pediatric Care",
+    "caption": "Dr. Jitendra Singh working alongside clinical staff to ensure a calm, safe retinal exam for young patients.",
+    "image": "/assets/images/gallery/pediatric-eye-team-exam.webp",
+    "alt": "Dr. Jitendra Singh and assistant examining a pediatric patient in the retina cabin",
+    "featured": false
+  },
+  {
+    "id": "eye-camp-slit-lamp",
+    "title": "Community Eye Camp Consultation",
+    "category": "Outreach & Moments",
+    "caption": "Providing slit-lamp eye screenings and specialist consultations during community outreach camps.",
+    "image": "/assets/images/gallery/eye-camp-slit-lamp.webp",
+    "alt": "Dr. Jitendra Singh examining a patient on a slit lamp at a community eye camp",
+    "featured": false
+  },
+  {
+    "id": "surgical-highlights-collage",
+    "title": "Surgical Milestones & Moments",
+    "category": "Outreach & Moments",
+    "caption": "Highlights from years of dedicated surgical care — from high-volume OT days to quiet moments of reflection.",
+    "image": "/assets/images/gallery/surgical-highlights-collage.webp",
+    "alt": "Collage of Dr. Jitendra Singh in surgery and resting between cases",
+    "featured": false
+  },
+  {
+    "id": "surgeon-between-cases",
+    "title": "Dedication Behind Every Surgery",
+    "category": "Outreach & Moments",
+    "caption": "A brief moment of rest in the operating theatre between back-to-back sight-restoring surgeries.",
+    "image": "/assets/images/gallery/surgeon-between-cases.webp",
+    "alt": "Dr. Jitendra Singh resting in surgical scrubs between operating theatre cases",
+    "featured": false
+  }
+]

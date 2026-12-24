@@ -39,6 +39,7 @@ export function Navbar() {
   const isAbout = pathname === "/about-doctor";
   const isTreatments = pathname?.startsWith("/treatments");
   const isStories = pathname === "/patient-stories";
+  const isGallery = pathname === "/gallery";
   const isBlog = pathname?.startsWith("/blog");
   const isContact = pathname === "/contact";
   const bookHref = isHome ? "#book-appointment" : "/#book-appointment";
@@ -109,6 +110,9 @@ export function Navbar() {
           <Link href="/patient-stories" className={`${isStories ? "text-teal-brand font-semibold" : "hover:text-navy"} transition-colors`}>
             Patient Stories
           </Link>
+          <Link href="/gallery" className={`${isGallery ? "text-teal-brand font-semibold" : "hover:text-navy"} transition-colors`}>
+            Gallery
+          </Link>
           <Link href="/blog" className={`${isBlog ? "text-teal-brand font-semibold" : "hover:text-navy"} transition-colors`}>
             Eye Health Blog
           </Link>
@@ -177,6 +181,9 @@ export function Navbar() {
 
           <Link href="/patient-stories" className={`block px-3 py-2 rounded-lg text-sm font-medium ${isStories ? "bg-surface-ice text-teal-brand" : "text-slate-700"}`}>
             Patient Stories
+          </Link>
+          <Link href="/gallery" className={`block px-3 py-2 rounded-lg text-sm font-medium ${isGallery ? "bg-surface-ice text-teal-brand" : "text-slate-700"}`}>
+            Gallery
           </Link>
           <Link href="/blog" className={`block px-3 py-2 rounded-lg text-sm font-medium ${isBlog ? "bg-surface-ice text-teal-brand" : "text-slate-700"}`}>
             Eye Health Blog

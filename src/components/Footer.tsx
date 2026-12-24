@@ -43,6 +43,7 @@ export function Footer() {
               <li><Link href="/" className="hover:text-teal-bright transition-colors">Home</Link></li>
               <li><Link href="/about-doctor" className="hover:text-teal-bright transition-colors">About Doctor</Link></li>
               <li><Link href="/#treatments" className="hover:text-teal-bright transition-colors">Treatments</Link></li>
+              <li><Link href="/gallery" className="hover:text-teal-bright transition-colors">Gallery</Link></li>
               <li><Link href="/blog" className="hover:text-teal-bright transition-colors">Blog</Link></li>
               <li><Link href="/contact" className="hover:text-teal-bright transition-colors">Contact</Link></li>
             </ul>
